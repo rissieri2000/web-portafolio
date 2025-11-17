@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Profesional - Elder Rissieri Mejía</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .chart-container-radar {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 450px;
+            max-height: 500px;
+        }
+        .chart-container-bar {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 450px;
+        }
+        .work-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .work-image:hover {
+            transform: scale(1.03);
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            aspect-ratio: 1 / 1; 
+        }
+        .gallery-grid .wide-item {
+            aspect-ratio: 2.1 / 1; 
+            height: auto; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <main class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-12 md:mb-16 bg-blue-50 p-6 rounded-lg shadow-inner">
+            <!-- Imagen de perfil actualizada con la nueva foto -->
+         
+            <div class="w-full flex justify-center">
+                <img src="img/Gemini_Generated_Image_56i86456i86456i8.png" 
+                     onerror="this.onerror=null;this.src='uploaded:Gemini_Generated_Image_56i86456i86456i8.jpg-e82f176e-7316-4517-a5dc-5b1fd6a096bd';" 
+                     class="profile-pic" 
+                     alt="Retrato profesional de Elder Rissieri Mejía">
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Elder Rissieri Mejía</h1>
+            <p class="text-xl md:text-2xl font-semibold text-blue-600">Diseñador Gráfico | Instructor | Coordinador de Proyectos Creativos</p>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-16">
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <div class="text-6xl md:text-7xl font-bold text-blue-600 mb-2">31+</div>
+                <div class="text-lg md:text-xl font-semibold text-gray-700">Años de Experiencia</div>
+                <p class="text-gray-600 mt-2">En el sector creativo, diseño, multimedia y desarrollo web.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                <div class="text-6xl md:text-7xl font-bold text-blue-600 mb-2">10+</div>
+                <div class="text-lg md:text-xl font-semibold text-gray-700">Años como Instructor</div>
+                <p class="text-gray-600 mt-2">Capacitando nuevos talentos en diseño gráfico y edición de video.</p>
+            </div>
+        </section>
+
+        <section class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Competencias Centrales</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                Mi perfil es una combinación de creatividad técnica, gestión de proyectos y capacidades formativas, reforzada con habilidades en nuevas tecnologías como la Inteligencia Artificial.
+            </p>
+            <div class="chart-container-radar">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Sección de Galería de Trabajos -->
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Galería de Trabajos y Proyectos</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">
+                Selección visual de mi trabajo como Coordinador Artístico del Proyecto Alfombras de Aserrín y como Instructor.
+            </p>
+            <div class="gallery-grid max-w-4xl mx-auto">
+                <!-- Alfombras - Vista Aérea Larga -->
+                <div class="gallery-item lg:col-span-2 wide-item">
+                    <img src="img/alf04.jpg" onerror="this.onerror=null;this.src='https://placehold.co/1000x476/60A5FA/ffffff?text=Imagen+Alfombra+Aérea';" alt="Vista aérea de la Alfombra de Aserrín en la calle." class="work-image">
+                </div>
+                <!-- Alfombra - Detalle de Retrato -->
+                <div class="gallery-item">
+                    <img src="img/alf02.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/F97316/ffffff?text=Imagen+Alfombra+Detalle';" alt="Detalle de la alfombra con rostro de Jesús." class="work-image">
+                </div>
+                <!-- Alfombra - Diseño con Cristo Rey -->
+                <div class="gallery-item">
+                    <img src="img/alf01.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/EAB308/ffffff?text=Imagen+Alfombra+Cristo';" alt="Alfombra con escena bíblica y patrón floral." class="work-image">
+                </div>
+                <!-- Alfombra - Patrón Geométrico Aéreo -->
+                <div class="gallery-item">
+                    <img src="img/alf03.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/EC4899/ffffff?text=Imagen+Alfombra+Patrón';" alt="Vista aérea de una sección de la alfombra con patrones vibrantes." class="work-image">
+                </div>
+                 <!-- Alfombra - Detalle de Retrato Femenino -->
+                <div class="gallery-item">
+                    <img src="img/alf05.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/3B82F6/ffffff?text=Imagen+Alfombra+Retrato';" alt="Primer plano de alfombra con retrato de mujer." class="work-image">
+                </div>
+                <!-- Grupo de Instructores/Estudiantes -->
+                <div class="gallery-item lg:col-span-2 wide-item">
+                    <img src="img/ins01.jpg" onerror="this.onerror=null;this.src='https://placehold.co/1000x476/F97316/ffffff?text=Imagen+Grupo+Instructores';" alt="Grupo de instructores y estudiantes en aula." class="work-image">
+                </div>
+                <div class="gallery-item lg:col-span-2 wide-item">
+                    <img src="img/ins02.jpg" onerror="this.onerror=null;this.src='https://placehold.co/1000x476/F97316/ffffff?text=Imagen+Grupo+Instructores';" alt="Grupo de instructores y estudiantes en aula." class="work-image">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/03.png" onerror="this.onerror=null;this.src='https://placehold.co/500x500/F97316/ffffff?text=Imagen+Alfombra+Detalle';" alt="Detalle de la alfombra con rostro de Jesús." class="work-image">
+                </div>
+                <!-- Alfombra - Diseño con Cristo Rey -->
+                <div class="gallery-item">
+                    <img src="img/01.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/EAB308/ffffff?text=Imagen+Alfombra+Cristo';" alt="Alfombra con escena bíblica y patrón floral." class="work-image">
+                </div>
+
+                <div class="gallery-item lg:col-span-2 wide-item">
+                    <img src="img/08.png" onerror="this.onerror=null;this.src='https://placehold.co/1000x476/F97316/ffffff?text=Imagen+Grupo+Instructores';" alt="Grupo de instructores y estudiantes en aula." class="work-image">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/04.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/F97316/ffffff?text=Imagen+Alfombra+Detalle';" alt="Detalle de la alfombra con rostro de Jesús." class="work-image">
+                </div>
+                <!-- Alfombra - Diseño con Cristo Rey -->
+                <div class="gallery-item">
+                    <img src="img/05.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x500/EAB308/ffffff?text=Imagen+Alfombra+Cristo';" alt="Alfombra con escena bíblica y patrón floral." class="work-image">
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Sección Cronología (Ahora visible y actualizada con Eduktec) -->
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Cronología de Carrera</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">
+                Una trayectoria de 31 años en diseño, docencia y emprendimiento, con foco en proyectos comunitarios y la formación profesional.
+            </p>
+            <div class="relative max-w-3xl mx-auto">
+                <div class="absolute left-1/2 top-0 h-full w-0.5 bg-blue-300 transform -translate-x-1/2"></div>
+                
+                <!-- 1. EDUKTEC (2021 – 2025) - MÁS RECIENTE -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 top-2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white transform -translate-x-1/2"></div>
+                    <div class="w-full md:w-1/2 md:pr-8 md:text-right">
+                        <div class="bg-white p-5 rounded-lg shadow-md md:ml-auto md:max-w-md">
+                            <div class="text-sm font-semibold text-blue-600">2021 – 2025</div>
+                            <h3 class="text-lg font-bold text-gray-900 mt-1">Creador y Director</h3>
+                            <p class="text-sm text-gray-700">Eduktec</p>
+                            <p class="text-sm text-gray-600 mt-2">Desarrollamos docentes, emprendedores y empresarios a través de talleres centrados en habilidades clave. Desde estrategias pedagógicas hasta innovación tecnológica, ofrecemos una inmersión completa para fortalecer la enseñanza y el emprendimiento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. COORDINADOR ARTÍSTICO (2016 – 2023) -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 top-2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white transform -translate-x-1/2"></div>
+                    <div class="w-full md:w-1/2 md:pl-8 md:ml-auto">
+                        <div class="bg-white p-5 rounded-lg shadow-md md:mr-auto md:max-w-md">
+                            <div class="text-sm font-semibold text-blue-600">2016 – 2023</div>
+                            <h3 class="text-lg font-bold text-gray-900 mt-1">Coordinador Artístico</h3>
+                            <p class="text-sm text-gray-700">Proyecto Alfombras de Semana Santa (AMDC)</p>
+                            <p class="text-sm text-gray-600 mt-2">Supervisé el diseño, producción de moldes y montaje final de las alfombras artísticas a gran escala.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3. INSTRUCTOR (2010 – 2020) -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 top-2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white transform -translate-x-1/2"></div>
+                    <div class="w-full md:w-1/2 md:pr-8 md:text-right">
+                        <div class="bg-white p-5 rounded-lg shadow-md md:ml-auto md:max-w-md">
+                            <div class="text-sm font-semibold text-blue-600">2010 – 2020</div>
+                            <h3 class="text-lg font-bold text-gray-900 mt-1">Instructor de Diseño y Web</h3>
+                            <p class="text-sm text-gray-700">CAM Tegucigalpa (ONG de EE. UU.)</p>
+                            <p class="text-sm text-gray-600 mt-2">Diseñé e impartí programas de formación en Adobe Creative Suite, edición de video y desarrollo web para becarios.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. EDITOR FOTOGRÁFICO (2003 – 2007) -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 top-2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white transform -translate-x-1/2"></div>
+                    <div class="w-full md:w-1/2 md:pl-8 md:ml-auto">
+                        <div class="bg-white p-5 rounded-lg shadow-md md:mr-auto md:max-w-md">
+                            <div class="text-sm font-semibold text-blue-600">2003 – 2007</div>
+                            <h3 class="text-lg font-bold text-gray-900 mt-1">Editor Fotográfico Freelance</h3>
+                            <p class="text-sm text-gray-700">Hollywood Photo Fix (Remoto)</p>
+                            <p class="text-sm text-gray-600 mt-2">Realicé edición y retoque fotográfico de alto volumen y calidad para estudios en Estados Unidos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-16">
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold text-center mb-6">Rol en Proyecto "Arte y Fe"</h2>
+                <p class="text-gray-600 text-center mb-6">
+                    Mi rol como Coordinador Artístico del Proyecto Alfombras de Aserrín se dividió en tres áreas clave para transformar las calles en un lienzo urbano efímero.
+                </p>
+                <div class="chart-container">
+                    <canvas id="donutChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-md flex flex-col justify-center">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">La Visión del Proyecto</h3>
+                <p class="text-gray-600 mb-6">
+                    El proyecto une fe, tradición y comunidad. Mi función fue diseñar las piezas centrales y coordinar a cientos de voluntarios y artistas para materializar esta visión colectiva, asegurando la cohesión y la calidad artística.
+                </p>
+                <blockquote class="border-l-4 border-blue-500 pl-4 py-2 text-gray-700 italic">
+                    "Más que aserrín y color, este proyecto es un acto de unión. Es el legado de una comunidad que se une para crear belleza efímera."
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Dominio de Herramientas (Adobe)</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                Mi experiencia se fundamenta en un dominio profundo de la Adobe Creative Suite, cubriendo desde el diseño gráfico estático hasta la producción y post-producción de video y audio.
+            </p>
+            <div class="chart-container-bar">
+                <canvas id="barChart"></canvas>
+            </div>
+        </section>
+
+        <section class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">Educación y Formación Continua</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                Mi base en mercadeo se complementa con una formación autodidacta constante y cursos especializados para mantenerme al día con las últimas tendencias y tecnologías.
+            </p>
+            <ul class="max-w-xl mx-auto space-y-4">
+                <li class="flex items-start">
+                    <span class="text-blue-600 mr-3 mt-1">▶</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-800">Técnico en Mercadeo</h3>
+                        <p class="text-gray-600">UNITEC (1999)</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-600 mr-3 mt-1">▶</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-800">Inteligencia Artificial (IA)</h3>
+                        <p class="text-gray-600">Aplicación en diseño y generación de contenido (2024)</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-600 mr-3 mt-1">▶</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-800">Desarrollo Web y Edición de Video</h3>
+                        <p class="text-gray-600">Cursos en línea en Alura Latam y Crehana (2016-2023)</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-600 mr-3 mt-1">▶</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-800">Aprendizaje Autodidacta</h3>
+                        <p class="text-gray-600">Dominio de Photoshop e Illustrator desde 1994</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 text-gray-600">
+        <p class="font-semibold">Elder Rissieri Mejía</p>
+        <p>
+            <!-- Contacto y link actualizado -->
+            <a href="mailto:eduktec.hn@gmail.com" class="text-blue-600 hover:underline">eduktec.hn@gmail.com</a> | 
+            <span>+504 3177-1948</span>
+        </p>
+        <p class="mb-2">Santa Lucía, Francisco Morazán</p>
+        <p>
+            <!-- Link a LinkedIn agregado -->
+            <a href="https://www.linkedin.com/company/eduktec-hn/" target="_blank" class="text-blue-600 hover:underline">LinkedIn: Eduktec-HN</a>
+        </p>
+    </footer>
+
+    <script>
+        
+        const accent1 = '#3B82F6'; 
+        const accent2 = '#F97316'; 
+        const accent3 = '#EAB308'; 
+        const accent4 = '#EC4899'; 
+        const grayColor = '#6B7280';
+        const gridColor = '#E5E7EB';
+        const textColor = '#1F2937';
+
+        const customTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+        
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.font.size = 14;
+        Chart.defaults.color = textColor;
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            const radarCtx = document.getElementById('radarChart');
+            if(radarCtx) {
+                new Chart(radarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: [
+                            ['Diseño', 'Gráfico'],
+                            ['Gestión y', 'Docencia'],
+                            ['Inteligencia', 'Artificial'],
+                            'Desarrollo Web'
+                        ],
+                        datasets: [{
+                            label: 'Nivel de Competencia',
+                            data: [9, 10, 8, 7],
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                            borderColor: accent1,
+                            borderWidth: 2,
+                            pointBackgroundColor: accent1,
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: accent1
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: customTooltip,
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 10,
+                                grid: {
+                                    color: gridColor
+                                },
+                                angleLines: {
+                                    color: gridColor
+                                },
+                                pointLabels: {
+                                    font: {
+                                        size: 14,
+                                        weight: '600'
+                                    },
+                                    color: textColor
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const donutCtx = document.getElementById('donutChart');
+            if(donutCtx) {
+                new Chart(donutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            ['Diseño', 'Conceptual'],
+                            ['Coordinación', 'de Equipos'],
+                            ['Ejecución y', 'Calidad']
+                        ],
+                        datasets: [{
+                            data: [40, 40, 20],
+                            backgroundColor: [accent1, accent2, accent3],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: customTooltip,
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 20
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const barCtx = document.getElementById('barChart');
+            if(barCtx) {
+                new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Photoshop', 'Illustrator', 'InDesign', 'Premiere Pro', 'After Effects', 'Audition'],
+                        datasets: [{
+                            label: 'Nivel de Dominio',
+                            data: [9, 9, 7, 8, 7, 6],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.7)',
+                                'rgba(249, 115, 22, 0.7)',
+                                'rgba(234, 179, 8, 0.7)',
+                                'rgba(236, 72, 153, 0.7)',
+                                'rgba(59, 130, 246, 0.5)',
+                                'rgba(249, 115, 22, 0.5)'
+                            ],
+                            borderColor: [
+                                accent1,
+                                accent2,
+                                accent3,
+                                accent4,
+                                accent1,
+                                accent2
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: customTooltip,
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 10,
+                                grid: {
+                                    color: gridColor
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
